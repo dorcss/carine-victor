@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Carine & Victor Wedding Magazine ❤️</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #000000, #080808, #111111);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* OPEN SCREEN */
+
+        #openScreen {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, .85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+        }
+
+        .openBox h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 45px;
+        }
+
+        .openBox p {
+            margin-top: 10px;
+            color: #ddd;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+
+        /* STARS */
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: .2
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+
+        /* HEARTS */
+
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            color: #ff6b81;
+            animation: float 8s linear infinite;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(-120vh);
+                opacity: 1;
+            }
+        }
+
+
+        /* CONTENT */
+
+        section {
+            padding: 60px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .08);
+            padding: 35px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1,
+        h2 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        h1 {
+            font-size: 45px;
+        }
+
+        h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #eee;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+        }
+
+        #secret {
+            display: none;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #bbb;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- OPEN -->
+
+    <div id="openScreen">
+
+        <div class="openBox">
+
+            <h1>For Carine & Victor ❤️</h1>
+
+            <p>A Digital Wedding Magazine Created With Love By Your Friends</p>
+
+            <button onclick="startSite()">Open Your Gift ❤️</button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MUSIC -->
+
+    <audio id="bgMusic" loop>
+        <source src="a.mp4" type="audio/mp4">
+    </audio>
+
+
+
+    <!-- BACKGROUND -->
+
+    <div class="stars" id="stars"></div>
+
+
+
+    <script>
+
+
+        // stars
+
+        let stars = document.getElementById("stars");
+
+        for (let i = 0; i < 120; i++) {
+
+            let s = document.createElement("div");
+
+            s.className = "star";
+
+            s.style.left = Math.random() * 100 + "vw";
+
+            s.style.top = Math.random() * 100 + "vh";
+
+            s.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+            stars.appendChild(s);
+
+        }
+
+
+        // hearts
+
+        for (let i = 0; i < 30; i++) {
+
+            let h = document.createElement("div");
+
+            h.className = "heart";
+
+            h.innerHTML = "❤️";
+
+            h.style.left = Math.random() * 100 + "vw";
+
+            h.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+            document.body.appendChild(h);
+
+        }
+
+
+        function startSite() {
+
+            document.getElementById("openScreen").style.display = "none";
+
+            document.getElementById("bgMusic").play();
+
+        }
+
+
+        function showSecret() {
+
+            document.getElementById("secret").style.display = "block";
+
+        }
+
+
+    </script>
+
+
+
+
+    <!-- HERO -->
+
+
+    <section>
+
+        <div class="container card">
+
+            <h1>Carine & Victor</h1>
+
+            <p>
+
+                Today is not just a celebration of a wedding, but a celebration of two beautiful souls who found each
+                other and chose to walk through life together.
+
+                This digital magazine is a special gift created by your friends with love, happiness, and endless wishes
+                for your future.
+
+                Your love story reminds us that true love is built through friendship, respect, patience, and
+                understanding.
+
+                May your home always be filled with laughter, peace, kindness, and unforgettable memories.
+
+                May every day together bring you new reasons to love each other more.
+
+                With endless love,
+
+                <br><br>
+
+                Your Friends ❤️
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+
+    <!-- IMAGE 1 -->
+
+
+    <section>
+
+        <div class="container">
+
+            <img src="a.jpeg">
+
+        </div>
+
+    </section>
+
+
+
+
+    <!-- MESSAGE -->
+
+
+    <section>
+
+        <div class="container card">
+
+            <h2>A Message From Your Friends</h2>
+
+            <p>
+
+                Dear Carine & Victor,
+
+                Watching you begin this beautiful journey together fills our hearts with happiness.
+
+                Marriage is a promise to stand beside each other through every season of life.
+
+                Always protect the friendship that brought you together. Always choose kindness.
+                Always support each other's dreams.
+
+                May your love continue growing stronger every year.
+
+                We are grateful to celebrate this special moment with you and witness the beginning of your forever.
+
+                Congratulations ❤️
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+
+    <!-- IMAGE 2 -->
+
+
+    <section>
+
+        <div class="container">
+
+            <img src="b.jpeg">
+
+        </div>
+
+    </section>
+
+
+
+
+    <!-- WISHES -->
+
+
+    <section>
+
+        <div class="container card">
+
+            <h2>Our Wishes & Prayers</h2>
+
+            <p>
+
+                May God bless your marriage and guide your journey together.
+
+                May your home always have love, peace, happiness, and understanding.
+
+                May you have strength during difficult moments and endless joy during beautiful ones.
+
+                May your hearts remain connected and your love remain forever young.
+
+                May this new chapter bring you countless blessings.
+
+                Amen ❤️
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+
+    <!-- LOVE REASONS -->
+
+
+    <section>
+
+        <div class="container card">
+
+            <h2>10 Things We Celebrate About You</h2>
+
+            <p>
+
+                ❤️ The love you share<br>
+                ❤️ The respect between you<br>
+                ❤️ Your friendship<br>
+                ❤️ Your kindness<br>
+                ❤️ Your patience<br>
+                ❤️ Your dreams together<br>
+                ❤️ Your beautiful memories<br>
+                ❤️ Your support for each other<br>
+                ❤️ Your happiness<br>
+                ❤️ Your forever journey
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+
+    <!-- FINAL MESSAGE -->
+
+
+    <section>
+
+        <div class="container card">
+
+            <h2>Open When Life Feels Difficult</h2>
+
+            <p>
+
+                Dear Carine & Victor,
+
+                When life feels challenging, remember the love that brought you together.
+
+                Hold each other's hands, communicate with love, forgive with kindness, and always remember that you are
+                a team.
+
+                Beautiful marriages are built by choosing each other every day.
+
+                Your friends will always celebrate your happiness and support your journey.
+
+                ❤️
+
+            </p>
+
+
+            <button onclick="showSecret()">
+                Tap For A Special Message
+            </button>
+
+
+            <p id="secret">
+
+                Carine & Victor, may your love story continue forever.
+
+                May your home always be filled with laughter, your hearts with peace, and your future with endless
+                blessings.
+
+                ❤️
+
+            </p>
+
+
+        </div>
+
+    </section>
+
+
+
+
+    <footer>
+
+        Made with love ❤️ — Your Friends
+
+    </footer>
+
+
+
+</body>
+
+</html>
